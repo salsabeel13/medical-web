@@ -1,0 +1,431 @@
+/*
+ * ======================================================
+ * 1. Variables and Base Styles
+ * ======================================================
+ */
+:root {
+    --primary-color: #1abc9c;
+    --primary-hover: #17a292;
+    --secondary-color: #2c4964;
+    --light-bg-color: #e6f4f3;
+    --hero-bg-color: #f7f9fc;
+    --white-color: #fff;
+    --text-muted: #6c757d;
+    --header-height: 5.625rem; /* 90px */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--secondary-color);
+    direction: ltr;
+    overflow-x: hidden;
+    background-color: var(--white-color);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 75rem; /* 1200px */
+    margin: 0 auto;
+    padding: 0 0.9375rem; /* 15px */
+}
+
+/* 
+ * ======================================================
+ * 2. Global Utilities & Components
+ * (Section Titles, Buttons)
+ * ======================================================
+ */
+
+/* --- Section Titles --- */
+.section-title {
+    text-align: center;
+    padding-bottom: 3.125rem; /* 50px */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-title h2 {
+    font-size: 2.25rem; /* 36px */
+    font-weight: 700;
+    margin-bottom: 0.9375rem; /* 15px */
+    color: var(--secondary-color);
+    position: relative;
+    z-index: 2;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    width: 3.75rem; /* 60px */
+    height: 0.1875rem; /* 3px */
+    background: var(--primary-color);
+    bottom: -0.9375rem; /* -15px */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.section-title h2::before {
+    content: '';
+    position: absolute;
+    width: 6.25rem; /* 100px */
+    height: 0.0625rem; /* 1px */
+    background: #d4d4d4;
+    bottom: -0.84375rem; /* -13.5px */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0;
+}
+
+.section-title p {
+    margin-top: 1.25rem; /* 20px */
+    font-size: 0.9375rem; /* 15px */
+    color: var(--text-muted);
+    max-width: 43.75rem; /* 700px */
+}
+
+/* --- Global Buttons --- */
+.btn {
+    padding: 0.75rem 1.875rem; /* 12px 30px */
+    font-weight: 500;
+    border-radius: 3.125rem; /* 50px */
+    transition: 0.3s;
+    border: 0.125rem solid transparent; /* 2px */
+    display: inline-block;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--white-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+/* ======================================================
+ * 3. Header Section Basics
+ * ====================================================== */
+.header {
+    height: var(--header-height);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: var(--white-color);
+    box-shadow: 0 0.125rem 1.25rem rgba(0, 0, 0, 0.05); /* 0px 2px 20px */
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    position: relative;
+}
+
+.sitename { font-size: 1.875rem; font-weight: 700; } /* 30px */
+.sitename span { color: var(--primary-color); }
+
+/* تنسيقات القائمة الأساسية */
+.navmenu ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navmenu a {
+    padding: 0.625rem 0.9375rem; /* 10px 15px */
+    font-size: 1rem; /* 16px */
+    font-weight: 500;
+    display: flex; 
+    align-items: center;
+    justify-content: space-between;
+    color: var(--secondary-color);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.navmenu a:hover, .navmenu .active, .navmenu li:hover > a {
+    color: var(--primary-color);
+}
+
+/* ------------------------------------------------------
+   تنسيق القائمة المنسدلة (Dropdown) للكمبيوتر
+------------------------------------------------------ */
+.navmenu .dropdown {
+    position: relative;
+}
+
+.navmenu .dropdown ul {
+    position: absolute;
+    top: 100%; 
+    left: 0;
+    display: block;
+    visibility: hidden; 
+    opacity: 0;
+    min-width: 12.5rem; /* 200px */
+    background: #fff;
+    box-shadow: 0 0 1.875rem rgba(127, 137, 161, 0.25); /* 0 0 30px */
+    padding: 0.625rem 0; /* 10px 0 */
+    margin: 0;
+    border-radius: 0.25rem; /* 4px */
+    z-index: 99;
+    flex-direction: column; 
+    transition: 0.3s;
+}
+
+.navmenu .dropdown ul a {
+    padding: 0.625rem 1.25rem; /* 10px 20px */
+    font-size: 0.9375rem; /* 15px */
+    text-transform: none;
+    font-weight: 400;
+}
+
+.navmenu .dropdown:hover > ul {
+    visibility: visible;
+    opacity: 1;
+    top: 100%;
+}
+
+/* زر Appointment */
+.btn-getstarted {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 0.625rem 1.5625rem; /* 10px 25px */
+    border-radius: 0.3125rem; /* 5px */
+    font-weight: 500;
+    border: 0.125rem solid var(--primary-color); /* 2px */
+    margin-left: 0.9375rem; /* 15px */
+    text-decoration: none;
+}
+
+/* زر الموبايل */
+.mobile-nav-toggle {
+    display: none;
+    font-size: 1.75rem; /* 28px */
+    cursor: pointer;
+    color: var(--secondary-color);
+    z-index: 9999; 
+}
+
+/* ======================================================
+   Header Responsive (الموبايل)
+   ====================================================== */
+@media (max-width: 991px) {
+    .mobile-nav-toggle {
+        display: block; 
+    }
+
+    .btn-getstarted {
+        display: none; 
+    }
+
+    .navmenu {
+        position: fixed;
+        top: 0;
+        right: -100%; 
+        width: 100%;
+        max-width: 25rem; /* 400px */
+        bottom: 0;
+        transition: 0.3s;
+        z-index: 9997;
+        background: #fff;
+        box-shadow: 0 0 1.25rem rgba(0,0,0,0.1); /* 0 0 20px */
+        padding-top: 3.75rem; /* 60px */
+        overflow-y: auto;
+    }
+
+    .mobile-nav-active .navmenu {
+        right: 0; 
+    }
+
+    .navmenu ul {
+        flex-direction: column; 
+        padding: 0.625rem; /* 10px */
+    }
+
+    .navmenu a {
+        padding: 0.9375rem 1.25rem; /* 15px 20px */
+        font-size: 1.0625rem; /* 17px */
+    }
+
+    .navmenu .dropdown ul {
+        position: static;
+        display: block; 
+        visibility: visible;
+        opacity: 1;
+        box-shadow: none;
+        margin: 0.625rem 1.25rem; /* 10px 20px */
+        padding: 0.625rem; /* 10px */
+        background-color: #f9f9f9; 
+        border-radius: 0.3125rem; /* 5px */
+        width: auto;
+    }
+    
+    .mobile-nav-active .mobile-nav-toggle:before {
+        content: "\f659"; 
+    }
+}
+
+/*
+ * ======================================================
+ * 4. Footer Section (Light Version)
+ * ======================================================
+ */
+#footer {
+    background-color: var(--white-color); 
+    color: var(--text-muted);             
+    font-size: 0.875rem; /* 14px */
+    padding: 3.75rem 0 1.875rem 0; /* 60px 0 30px 0 */
+    border-top: 0.0625rem solid #eaeaea; /* 1px */
+}
+
+#footer .footer-top .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -0.9375rem; /* -15px */
+    margin-left: -0.9375rem; /* -15px */
+}
+
+#footer [class*="col-"] {
+    padding-right: 0.9375rem; /* 15px */
+    padding-left: 0.9375rem; /* 15px */
+    margin-bottom: 1.875rem; /* 30px */
+}
+
+/* Footer Grid System */
+@media (min-width: 768px) {
+    #footer .col-md-3 { flex: 0 0 25%; max-width: 25%; }
+    #footer .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+}
+@media (min-width: 992px) {
+    #footer .col-lg-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+    #footer .col-lg-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+}
+@media (max-width: 767px) {
+    #footer [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
+}
+
+#footer .logo .sitename {
+    color: var(--secondary-color); 
+    font-size: 1.625rem; /* 26px */
+}
+
+#footer .footer-contact p {
+    margin-bottom: 0.3125rem; /* 5px */
+    color: var(--text-muted);
+}
+
+#footer .footer-contact strong {
+    color: var(--secondary-color); 
+}
+
+#footer .social-links {
+    display: flex;
+    gap: 0.625rem; /* 10px */
+}
+
+#footer .social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem; /* 40px */
+    height: 2.5rem; /* 40px */
+    border-radius: 50%;
+    background: var(--light-bg-color); 
+    color: var(--secondary-color);     
+    font-size: 1rem; /* 16px */
+    transition: 0.3s;
+    border: 0.0625rem solid transparent; /* 1px */
+}
+
+#footer .social-links a:hover {
+    background: var(--primary-color);  
+    color: var(--white-color);         
+}
+
+#footer h4 {
+    font-size: 1rem; /* 16px */
+    font-weight: bold;
+    color: var(--secondary-color); 
+    padding-bottom: 0.75rem; /* 12px */
+    margin-bottom: 0.9375rem; /* 15px */
+    position: relative;
+}
+
+#footer h4::after {
+    content: '';
+    position: absolute;
+    display: block;
+    width: 1.25rem; /* 20px */
+    height: 0.125rem; /* 2px */
+    background: var(--primary-color);
+    bottom: 0;
+    left: 0;
+}
+
+#footer ul li {
+    padding: 0.625rem 0; /* 10px 0 */
+    display: flex;
+    align-items: center;
+    border-bottom: 0.0625rem solid #f0f0f0; /* 1px */
+}
+#footer ul li:last-child {
+    border-bottom: none;
+}
+
+#footer ul li a {
+    color: var(--secondary-color); 
+    display: inline-block;
+    line-height: 1;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+#footer ul li a:hover {
+    color: var(--primary-color);   
+    padding-left: 0.3125rem; /* 5px */
+}
+
+#footer .copyright {
+    text-align: center;
+    padding-top: 1.875rem; /* 30px */
+    border-top: 0.0625rem solid #eaeaea; /* 1px */
+    color: var(--text-muted);
+}
+
+#footer .copyright strong {
+    color: var(--secondary-color);
+}
+
+#footer .credits {
+    padding-top: 0.3125rem; /* 5px */
+    font-size: 0.8125rem; /* 13px */
+}
+#footer .credits a {
+    color: var(--primary-color);
+    font-weight: 600;
+}

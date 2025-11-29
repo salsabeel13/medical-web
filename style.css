@@ -1,0 +1,900 @@
+/*
+ * ======================================================
+ * 1. Hero Section (تم تعديل أيقونة الاتصال)
+ * ======================================================
+ */
+.hero {
+    padding-top: calc(var(--header-height) + 3.125rem); /* 50px */
+    padding-bottom: 5rem; /* 80px */
+    position: relative;
+    overflow: hidden;
+}
+
+/* الخلفية المائلة */
+.background-shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--hero-bg-color);
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 0% 100%);
+    z-index: 0;
+}
+
+.hero-content-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content-wrapper .row {
+    display: flex;
+    align-items: center;
+    gap: 1.875rem; /* 30px */
+    flex-wrap: wrap; 
+}
+
+.col-image {
+    flex: 1 1 45%;
+    display: flex;
+    justify-content: center;
+}
+
+.col-text {
+    flex: 1 1 50%;
+}
+
+/* --- النصوص (Text Content) --- */
+.hero-badge {
+    display: inline-block;
+    background: var(--light-bg-color);
+    color: var(--primary-color);
+    padding: 0.375rem 0.9375rem; /* 6px 15px */
+    font-size: 0.8125rem; /* 13px */
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 3.125rem; /* 50px */
+    margin-bottom: 1.25rem; /* 20px */
+}
+
+.hero-title {
+    font-size: 3rem; /* 48px */
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 1.25rem; /* 20px */
+    line-height: 1.2;
+}
+
+.hero-description {
+    color: #555;
+    margin-bottom: 2.5rem; /* 40px */
+    font-size: 1.125rem; /* 18px */
+}
+
+/* --- الإحصائيات (Hero Stats) --- */
+.hero-stats .stat-group {
+    display: flex;
+    gap: 1.875rem; /* 30px */
+    margin-bottom: 2.5rem; /* 40px */
+    flex-wrap: wrap;
+}
+
+.hero-stats .stat {
+    display: flex;
+    align-items: center;
+}
+
+/* أيقونات الإحصائيات */
+.hero-stats i {
+    width: 2.8125rem; /* 45px */
+    height: 2.8125rem; /* 45px */
+    font-size: 1.25rem; /* 20px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    background: var(--light-bg-color);
+    border-radius: 50%;
+    margin-right: 0.75rem; /* 12px */
+    flex-shrink: 0;
+}
+
+.hero-stats .number {
+    display: block;
+    font-size: 1.25rem; /* 20px */
+    font-weight: 700;
+    color: var(--secondary-color);
+    line-height: 1;
+}
+
+.hero-stats .label {
+    font-size: 0.8125rem; /* 13px */
+    color: var(--text-muted);
+    margin-top: 0.1875rem; /* 3px */
+}
+
+/* --- أزرار الدعوة (CTA Buttons) --- */
+.cta-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.9375rem; /* 15px */
+    flex-wrap: wrap;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--secondary-color);
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.btn-secondary i {
+    font-size: 1.5rem; /* 24px */
+    color: var(--primary-color);
+    margin-right: 0.5rem; /* 8px */
+}
+
+/* --- الصور والبطاقات العائمة (Image & Floating Cards) --- */
+.hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 31.25rem; /* 500px */
+}
+
+.hero-image-wrapper .main-image {
+    width: 100%;
+    display: block;
+    border-radius: 0.625rem 0.625rem 0.625rem 6.25rem; /* 10px 10px 10px 100px */
+    box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.15); /* 0 10px 30px */
+}
+
+.floating-card {
+    position: absolute;
+    background-color: var(--white-color);
+    border-radius: 0.625rem; /* 10px */
+    box-shadow: 0 0.3125rem 1.25rem rgba(0, 0, 0, 0.15); /* 0 5px 20px */
+    padding: 0.9375rem; /* 15px */
+    z-index: 2;
+}
+
+/* بطاقة الطوارئ (Emergency Card) */
+.emergency-card {
+    top: 1.25rem; /* 20px */
+    left: -2.5rem; /* -40px */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; /* 12px */
+}
+
+/* >>>> تعديل أيقونة الاتصال (تصغير الدائرة والأيقونة) <<<< */
+.emergency-card i {
+    width: 2.5rem;          /* 40px */
+    height: 2.5rem;         /* 40px */
+    font-size: 1.125rem;    /* 18px */
+    
+    display: flex;        
+    align-items: center;
+    justify-content: center;
+    
+    color: var(--primary-color);
+    background: var(--light-bg-color);
+    border-radius: 50%;
+    flex-shrink: 0;       
+}
+
+.emergency-card .text { display: flex; flex-direction: column; }
+.emergency-card .number { font-weight: bold; font-size: 1rem; } /* 16px */
+.emergency-card .label { font-size: 0.75rem; color: var(--text-muted); } /* 12px */
+
+/* بطاقة الإحصائيات السفلية */
+.stats-card {
+    bottom: 1.875rem; /* 30px */
+    right: -1.875rem; /* -30px */
+    display: flex;
+    gap: 1.25rem; /* 20px */
+    align-items: center;
+}
+.stats-card .separator { width: 0.0625rem; height: 2.5rem; background: #eee; } /* 1px 40px */
+.stats-card .stat-item { text-align: center; }
+.stats-card .number { color: var(--primary-color); font-weight: bold; font-size: 1.25rem; display: block;} /* 20px */
+
+/* --- التجاوب (Hero Responsive) --- */
+@media (max-width: 991px) {
+    .hero-content-wrapper .row {
+        flex-direction: column-reverse; 
+    }
+    .col-image, .col-text { flex: 0 0 100%; max-width: 100%; }
+    
+    .hero-title { font-size: 2rem; text-align: center; } /* 32px */
+    .hero-description { text-align: center; }
+    .hero-badge { display: table; margin: 0 auto 1.25rem; } /* 20px */
+    
+    .hero-stats .stat-group { 
+        justify-content: center; 
+        gap: 1.25rem; /* 20px */
+    }
+    
+    .hero-stats .stat {
+        justify-content: center;
+    }
+
+    .cta-buttons { justify-content: center; }
+    
+    .hero-image-wrapper { margin: 0 auto 2.5rem; } /* 40px */
+    
+    /* ضبط مكان البطاقات في الموبايل */
+    .emergency-card { left: -0.625rem; top: 0.625rem; } /* -10px 10px */
+    .stats-card { right: -0.625rem; bottom: 0.625rem; } /* -10px 10px */
+}
+
+@media (max-width: 576px) {
+    .hero-title { font-size: 1.75rem; } /* 28px */
+    
+    .emergency-card, .stats-card { 
+        position: relative; 
+        top: auto; left: auto; right: auto; bottom: auto; 
+        margin: 0.625rem auto; /* 10px */
+        width: 90%; 
+        justify-content: center; 
+    }
+}
+/*
+ * ======================================================
+ * 2. About Section (Updated)
+ * ======================================================
+ */
+.about.section {
+    padding: 5rem 0; /* 80px 0 */
+}
+
+/* --- Section Title & Intro (New Updates) --- */
+.about.section .section-title-row {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 3.125rem; /* 50px separation from content */
+}
+
+.about.section .col-center {
+    width: 100%;
+    max-width: 50rem; /* 800px max width for readability */
+    margin: 0 auto;
+}
+
+.about.section .section-heading {
+    font-weight: 300; /* Thin font */
+    font-size: 2.5rem; /* ~40px */
+    margin-bottom: 1.25rem; /* 20px */
+    line-height: 1.3;
+    
+    /* Gradient Text: Black to Primary Color */
+    background: linear-gradient(90deg, #000 0%, var(--primary-color) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--secondary-color); /* Fallback */
+    
+    display: inline-block;
+}
+
+.about.section .section-heading span {
+    font-weight: 600; /* Make the year/number slightly bolder */
+}
+
+.about.section .lead-description {
+    font-size: 1.125rem; /* 18px */
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* --- Main Content Grid --- */
+.row.content-and-image-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.875rem; /* 30px */
+    align-items: center;
+}
+
+.col-image-grid { flex: 0 0 55%; max-width: 55%; }
+.col-content-features { flex: 0 0 40%; max-width: 40%; flex-grow: 1; }
+
+/* Image Grid */
+.image-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0.9375rem; /* 15px */
+}
+
+.primary-image img, .small-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.625rem; /* 10px */
+}
+
+.primary-image { position: relative; }
+
+.certification-badge {
+    position: absolute;
+    top: 1.25rem; left: 1.25rem; /* 20px */
+    background: #fff;
+    padding: 0.5rem 0.9375rem; /* 8px 15px */
+    border-radius: 1.875rem; /* 30px */
+    display: flex;
+    align-items: center;
+    gap: 0.625rem; /* 10px */
+    box-shadow: 0 0.3125rem 0.9375rem rgba(0,0,0,0.1); /* 0 5px 15px */
+    font-weight: 600;
+    font-size: 0.75rem; /* 12px */
+}
+
+.secondary-images { display: flex; flex-direction: column; gap: 0.9375rem; } /* 15px */
+
+/* Content Details */
+.highlight-box {
+    display: flex;
+    gap: 0.9375rem; /* 15px */
+    padding: 1.25rem; /* 20px */
+    border: 0.0625rem solid var(--primary-color); /* 1px */
+    border-radius: 0.625rem; /* 10px */
+    margin-bottom: 1.875rem; /* 30px */
+}
+
+.highlight-icon {
+    font-size: 1.5rem; /* 24px */ 
+    color: var(--primary-color);
+    background: var(--light-bg-color);
+    padding: 0.625rem; /* 10px */ 
+    border-radius: 50%; height: fit-content;
+}
+
+.feature-list .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem; /* 10px */
+    margin-bottom: 0.9375rem; /* 15px */
+}
+
+.feature-item i { color: var(--primary-color); }
+
+.metrics-row {
+    display: flex;
+    gap: 2.5rem; /* 40px */
+    margin-bottom: 1.875rem; /* 30px */
+}
+
+.metric-box .metric-number {
+    font-size: 1.875rem; /* 30px */ 
+    font-weight: bold; color: var(--primary-color);
+}
+
+.action-buttons { display: flex; gap: 0.9375rem; flex-wrap: wrap; } /* 15px */
+
+.btn-explore { 
+    background: var(--primary-color); 
+    color: #fff; 
+    padding: 0.625rem 1.5625rem; /* 10px 25px */
+    border-radius: 1.875rem; /* 30px */
+    border: 2px solid var(--primary-color);
+}
+.btn-explore:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-contact { 
+    display: flex; 
+    align-items: center; 
+    gap: 0.3125rem; /* 5px */
+    color: var(--secondary-color); 
+    font-weight: 600; 
+}
+
+/* About Responsive */
+@media (max-width: 991px) {
+    .col-image-grid, .col-content-features { flex: 0 0 100%; max-width: 100%; }
+    .row.content-and-image-row { flex-direction: column; }
+    .image-grid { margin-bottom: 1.875rem; } /* 30px */
+}
+
+/*
+ * ======================================================
+ * 3. Featured Departments (Emergency) - FINAL OPTIMIZED
+ * ======================================================
+ */
+
+/* --- 1. General Layout --- */
+.featured-departments {
+    padding: 5rem 0; /* 80px */
+    background-color: var(--hero-bg-color);
+}
+
+.departments-showcase .row {
+    display: flex;
+    flex-wrap: wrap;
+    background: #fff;
+    border-radius: 0.9375rem; /* 15px */
+    overflow: hidden; 
+    box-shadow: 0 0.3125rem 1.875rem rgba(0, 0, 0, 0.05); /* 0 5px 30px */
+}
+
+.featured-department .col-lg-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+/* --- 2. Content Styling (Text side) --- */
+.department-content {
+    padding: 2.5rem; /* 40px */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.department-category {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 0.875rem; /* 14px */
+    margin-bottom: 0.625rem; /* 10px */
+    text-transform: uppercase;
+    letter-spacing: 0.0625rem; /* 1px */
+}
+
+.department-title {
+    font-size: 2rem; /* 32px */
+    margin-bottom: 1.25rem; /* 20px */
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.department-features {
+    margin-bottom: 1.25rem; /* 20px */
+}
+
+.department-features .feature-item {
+    margin-bottom: 0.625rem; /* 10px */
+    display: flex;
+    gap: 0.625rem; /* 10px */
+    align-items: center;
+    font-size: 1rem; /* 16px */
+    color: var(--secondary-color);
+}
+
+.department-features i {
+    color: var(--primary-color);
+    font-size: 1.125rem; /* 18px */
+}
+
+.cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem; /* 8px */
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-top: 0.625rem; /* 10px */
+}
+
+.cta-link:hover {
+    color: var(--primary-color);
+}
+
+/* --- 3. Visual Styling (Image, Zoom, & White Outline) --- */
+.department-visual {
+    height: 100%;
+    width: 100%;
+}
+
+/* حاوية الصورة */
+.department-visual .image-wrapper {
+    position: relative;       
+    height: 100%;
+    min-height: 25rem;        /* 400px */
+    overflow: hidden;         
+}
+
+/* تنسيق الصورة نفسها */
+.department-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;        
+    display: block;
+    transition: transform 0.6s ease; 
+}
+
+/* إنشاء الإطار الأبيض الداخلي (White Outline) */
+.department-visual .image-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 1.25rem;    /* 20px */
+    left: 1.25rem;   /* 20px */
+    right: 1.25rem;  /* 20px */
+    bottom: 1.25rem; /* 20px */
+    border: 0.125rem solid rgba(255, 255, 255, 0.9); /* 2px */
+    z-index: 2;   
+    pointer-events: none; 
+    border-radius: 0.3125rem; /* 5px */
+    transition: all 0.3s ease;
+}
+
+/* --- تأثير الهوفر (Hover Effects) --- */
+
+/* تكبير الصورة (Zoom) عند الوقوف على القسم */
+.featured-department:hover .department-visual img {
+    transform: scale(1.08);
+}
+
+/* (اختياري) تكبير الإطار الأبيض قليلاً */
+.featured-department:hover .department-visual .image-wrapper::after {
+    border-color: #fff; 
+    box-shadow: 0 0 0.9375rem rgba(0,0,0,0.2); /* 15px */
+}
+
+/* --- 4. Responsive Adjustments (Mobile & Tablet) --- */
+@media (max-width: 991px) {
+    /* جعل الأعمدة تأخذ العرض الكامل */
+    .featured-department .col-lg-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* عكس الترتيب: الصورة في الأعلى والمحتوى في الأسفل */
+    .featured-department .order-lg-1 { order: 2; } /* المحتوى */
+    .featured-department .order-lg-2 { order: 1; } /* الصورة */
+
+    /* تعديل ارتفاع الصورة للموبايل */
+    .department-visual .image-wrapper {
+        min-height: 18.75rem; /* 300px */
+    }
+
+    /* تصغير مسافة الإطار الأبيض في الشاشات الصغيرة */
+    .department-visual .image-wrapper::after {
+        top: 0.625rem; /* 10px */
+        left: 0.625rem;
+        right: 0.625rem;
+        bottom: 0.625rem;
+    }
+    
+    .department-content {
+        padding: 1.875rem 1.25rem; /* 30px 20px */
+    }
+}
+
+
+
+
+/*
+ * ======================================================
+ * 4. Departments Grid
+ * ======================================================
+ */
+.departments-grid.section { padding: 5rem 0; } /* 80px */
+
+.departments-row-fix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.875rem; /* 30px */
+    justify-content: center;
+}
+
+.departments-grid .col-lg-4 {
+    /* Basic Flex basis for grid */
+    flex: 0 0 calc(33.333% - 1.25rem); /* 20px */
+    max-width: calc(33.333% - 1.25rem);
+}
+
+.department-card {
+    background: #fff;
+    padding: 1.875rem; /* 30px */
+    border-radius: 0.625rem; /* 10px */
+    box-shadow: 0 0 1.25rem rgba(0,0,0,0.05); /* 20px */
+    transition: 0.3s;
+    border-top: 0.25rem solid transparent; /* 4px */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.department-card:hover {
+    transform: translateY(-0.3125rem); /* -5px */
+    border-top-color: var(--primary-color);
+}
+
+.card-icon {
+    width: 3.75rem; height: 3.75rem; /* 60px */
+    background: var(--light-bg-color);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem; /* 20px */
+}
+.card-icon i { font-size: 1.5rem; color: var(--primary-color); } /* 24px */
+
+.card-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.9375rem; } /* 20px, 15px */
+.card-description { color: var(--text-muted); line-height: 1.6; margin-bottom: 1.25rem; flex-grow: 1; } /* 20px */
+
+.card-stats {
+    border-top: 0.0625rem dashed #eee; /* 1px */
+    padding-top: 0.9375rem; /* 15px */
+    display: flex;
+    gap: 1.25rem; /* 20px */
+}
+.stat-item { display: flex; flex-direction: column; }
+.stat-item .stat-number { color: var(--primary-color); font-weight: bold; }
+.stat-item .stat-label { font-size: 0.75rem; color: #999; } /* 12px */
+
+/* Grid Responsive */
+@media (max-width: 991px) {
+    .departments-grid .col-lg-4 { flex: 0 0 calc(50% - 0.9375rem); max-width: calc(50% - 0.9375rem); } /* 15px */
+}
+@media (max-width: 767px) {
+    .departments-grid .col-lg-4 { flex: 0 0 100%; max-width: 100%; }
+}
+
+/*
+ * ======================================================
+ * 5. Departments CTA
+ * ======================================================
+ */
+.departments-cta-section {
+    padding: 3.75rem 0; /* 60px */
+    background-color: var(--light-bg-color);
+}
+.departments-cta {
+    background: #fff;
+    padding: 2.5rem; /* 40px */
+    border-radius: 0.625rem; /* 10px */
+    text-align: center;
+    max-width: 50rem; /* 800px */
+    margin: 0 auto;
+    box-shadow: 0 0.3125rem 1.25rem rgba(0,0,0,0.05); /* 0 5px 20px */
+}
+.cta-title { font-size: 1.75rem; margin-bottom: 0.9375rem; color: var(--secondary-color); font-weight: 700; } /* 28px, 15px */
+.cta-description { margin-bottom: 1.5625rem; color: var(--text-muted); } /* 25px */
+
+/*
+ * ======================================================
+ * 6. Featured Services
+ * ======================================================
+ */
+.featured-services.section { padding: 5rem 0; background: var(--hero-bg-color); } /* 80px */
+
+.featured-services .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.875rem; /* 30px */
+    justify-content: center;
+}
+
+.featured-services .col-lg-4 {
+    flex: 0 0 calc(33.333% - 1.25rem); /* 20px */
+    max-width: calc(33.333% - 1.25rem);
+}
+
+.service-card {
+    background: #fff;
+    border-radius: 0.625rem; /* 10px */
+    overflow: hidden;
+    height: 100%;
+    transition: 0.3s;
+    position: relative;
+    border-bottom: 0.25rem solid transparent; /* 4px */
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover { transform: translateY(-0.3125rem); border-bottom-color: var(--primary-color); } /* -5px */
+
+.service-icon {
+    position: absolute; top: 1.25rem; left: 1.25rem; /* 20px */
+    width: 3.125rem; height: 3.125rem; /* 50px */
+    background: var(--primary-color);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+    font-size: 1.25rem; /* 20px */
+}
+
+.service-image { height: 12.5rem; overflow: hidden; } /* 200px */
+.service-image img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+.service-card:hover .service-image img { transform: scale(1.1); }
+
+.service-content { padding: 1.5625rem; flex-grow: 1; display: flex; flex-direction: column; } /* 25px */
+.service-content h3 { font-size: 1.375rem; margin-bottom: 0.625rem; font-weight: 700; } /* 22px, 10px */
+.service-content p { color: var(--text-muted); margin-bottom: 1.25rem; flex-grow: 1; } /* 20px */
+.service-link { color: var(--primary-color); font-weight: 600; display: flex; align-items: center; gap: 0.3125rem; } /* 5px */
+
+/* Services Responsive */
+@media (max-width: 991px) {
+    .featured-services .col-lg-4 { flex: 0 0 calc(50% - 0.9375rem); max-width: calc(50% - 0.9375rem); } /* 15px */
+}
+@media (max-width: 767px) {
+    .featured-services .col-lg-4 { flex: 0 0 100%; max-width: 100%; }
+}
+
+/*
+ * ======================================================
+ * 7. Find A Doctor
+ * ======================================================
+ */
+.find-a-doctor.section { padding: 5rem 0; } /* 80px */
+
+.search-header {
+    text-align: center; margin-bottom: 2.5rem; background: var(--hero-bg-color); padding: 1.875rem; border-radius: 0.625rem; /* 40px, 30px, 10px */
+}
+
+.advanced-search-container {
+    background: #fff; padding: 1.875rem; border-radius: 0.625rem; box-shadow: 0 0.3125rem 1.25rem rgba(0,0,0,0.05); margin-bottom: 3.125rem; /* 30px, 10px, 5px, 20px, 50px */
+}
+.search-row { display: flex; gap: 0.9375rem; flex-wrap: wrap; align-items: flex-end; } /* 15px */
+.search-field { flex: 1; min-width: 12.5rem; } /* 200px */
+.search-field label { font-weight: 600; font-size: 0.875rem; margin-bottom: 0.3125rem; display: block; } /* 14px, 5px */
+.input-group, .select-group {
+    display: flex; align-items: center; border: 0.0625rem solid #ddd; padding: 0.625rem; border-radius: 0.3125rem; background: #fff; /* 1px, 10px, 5px */
+}
+.input-group i, .select-group i { color: var(--text-muted); margin-right: 0.625rem; } /* 10px */
+.form-control, .form-select { border: none; outline: none; width: 100%; }
+
+.search-submit {
+    background: var(--primary-color); color: #fff; border: none; width: 3.125rem; height: 2.875rem; border-radius: 0.3125rem; cursor: pointer; /* 50px, 46px, 5px */
+}
+
+/* Specialists Grid */
+.specialists-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18.75rem, 1fr)); /* 300px */
+    gap: 1.875rem; /* 30px */
+}
+
+.specialist-card {
+    background: #fff; border: 0.0625rem solid #eee; border-radius: 0.625rem; overflow: hidden; transition: 0.3s; /* 1px, 10px */
+}
+.specialist-card:hover { box-shadow: 0 0.625rem 1.875rem rgba(0,0,0,0.1); transform: translateY(-0.3125rem); } /* 10px 30px, -5px */
+.card-content { padding: 1.25rem; } /* 20px */
+
+.profile-section { display: flex; gap: 0.9375rem; margin-bottom: 0.9375rem; } /* 15px */
+.profile-image img { width: 4.375rem; height: 4.375rem; border-radius: 50%; object-fit: cover; } /* 70px */
+.specialist-data h3 { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.3125rem; } /* 18px, 5px */
+.specialty { color: var(--primary-color); font-size: 0.875rem; } /* 14px */
+
+.rating-info { display: flex; align-items: center; gap: 0.3125rem; font-size: 0.875rem; margin-bottom: 0.9375rem; } /* 5px, 14px, 15px */
+.rating-info i { color: #ffc107; }
+
+.quick-actions { display: flex; gap: 0.625rem; } /* 10px */
+.action-btn { flex: 1; text-align: center; padding: 0.5rem; border-radius: 0.3125rem; font-size: 0.875rem; font-weight: 600; } /* 8px, 5px, 14px */
+.action-btn.outline { border: 0.0625rem solid var(--primary-color); color: var(--primary-color); } /* 1px */
+.action-btn.primary { background: var(--primary-color); color: #fff; }
+
+.view-all-link {
+    display: table; margin: 2.5rem auto 0; color: var(--primary-color); font-weight: 600; /* 40px */
+}
+
+/* تنسيق الكارد نفسه (إضافة مسافات) */
+.service-card {
+    padding: 1.875rem; /* 30px */
+    background: #fff;
+    box-shadow: 0 0 0.9375rem rgba(0,0,0,0.05); /* 15px */
+    border-radius: 0.5rem; /* 8px */
+    transition: 0.3s;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-0.3125rem); /* -5px */
+    box-shadow: 0 0.3125rem 1.25rem rgba(0,0,0,0.1); /* 5px 20px */
+}
+
+/* تنسيق حاوية الأيقونة */
+.service-card .icon {
+    margin-bottom: 0.9375rem; /* 15px */
+    display: inline-block;
+    width: 3.75rem; /* 60px */
+    height: 3.75rem; /* 60px */
+    background: var(--primary-color-light,); 
+    border-radius: 50%; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+/* تنسيق الأيقونة نفسها */
+.service-card .icon i {
+    color: var(--primary-color); 
+    font-size: 1.75rem; /* 28px */
+    transition: 0.3s;
+}
+
+/* تأثير عند الوقوف بالماوس على الكارد */
+.service-card:hover .icon {
+    background: var(--primary-color);
+}
+
+.service-card:hover .icon i {
+    color: #fff;
+}
+
+/* تنسيق العنوان */
+.service-card h4 {
+    font-weight: 700;
+    margin-bottom: 0.9375rem; /* 15px */
+    font-size: 1.25rem; /* 20px */
+}
+
+/* تنسيق الرابط */
+.service-link {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 0.625rem; /* 10px */
+}
+
+
+/* Doctor Responsive */
+@media (max-width: 768px) {
+    .search-row { flex-direction: column; }
+    .search-field, .search-submit { width: 100%; }
+}
+
+/*
+ * ======================================================
+ * 8. Call To Action (Bottom Section)
+ * ======================================================
+ */
+#call-to-action { padding: 5rem 0; background-color: var(--hero-bg-color); } /* 80px */
+
+#call-to-action .row { display: flex; flex-wrap: wrap; margin-right: -0.9375rem; margin-left: -0.9375rem; } /* 15px */
+#call-to-action [class*="col-"] { padding: 0 0.9375rem; } /* 15px */
+
+/* Grid for CTA section */
+@media (min-width: 768px) {
+    #call-to-action .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+}
+@media (min-width: 992px) {
+    #call-to-action .col-lg-6 { flex: 0 0 50%; max-width: 50%; }
+    #call-to-action .col-lg-3 { flex: 0 0 25%; max-width: 25%; }
+    #call-to-action .col-lg-4 { flex: 0 0 33.333%; max-width: 33.333%; }
+}
+@media (max-width: 767px) {
+    #call-to-action [class*="col-"] { flex: 0 0 100%; max-width: 100%; margin-bottom: 1.25rem; } /* 20px */
+}
+
+#call-to-action h2 { font-size: 2rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--secondary-color); } /* 32px, 20px */
+#call-to-action p { color: #555; margin-bottom: 1.875rem; } /* 30px */
+#call-to-action .img-fluid { width: 100%; border-radius: 0.625rem; } /* 10px */
+
+/* Stats in CTA */
+.stats-section {
+    background: #fff; padding: 2.5rem 0; border-radius: 0.625rem; margin-top: 3.125rem; box-shadow: 0 0.3125rem 1.25rem rgba(0,0,0,0.05); /* 40px, 10px, 50px, 5px 20px */
+}
+.stats-section .stat-item { text-align: center; }
+.stats-section .stat-number { font-size: 2rem; font-weight: bold; color: var(--primary-color); } /* 32px */
+
+/* Services in CTA */
+.services-grid { margin-top: 3.125rem; } /* 50px */
+.services-grid .service-card {
+    text-align: center; padding: 1.875rem; margin-bottom: 0; /* 30px */
+}
+.services-grid h4 { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.625rem; } /* 18px, 10px */
+
+/* Contact Banner in CTA */
+.contact-banner {
+    background: linear-gradient(to right, var(--primary-color), var(--primary-hover));
+    padding: 2.5rem; border-radius: 0.625rem; margin-top: 3.125rem; color: #fff; /* 40px, 10px, 50px */
+}
+.banner-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; } /* 20px */
+.contact-info { display: flex; gap: 1.25rem; align-items: center; } /* 20px */
+.contact-info i { font-size: 1.875rem; } /* 30px */
+.contact-info h5 { font-size: 1.25rem; margin: 0; font-weight: 700; } /* 20px */
+.contact-actions { display: flex; align-items: center; gap: 0.9375rem; } /* 15px */
+.call-btn { background: #fff; color: var(--primary-color); padding: 0.625rem 1.5625rem; border-radius: 3.125rem; font-weight: 600; } /* 10px 25px, 50px */
+
+@media (max-width: 768px) {
+    .banner-content { flex-direction: column; text-align: center; }
+    .contact-info { flex-direction: column; }
+}
